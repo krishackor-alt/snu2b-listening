@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNU 2B 한국어 듣기 연습 — Korean Listening Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="header-brand">
+        <span class="brand-badge">SNU 2B</span>
+        <div>
+          <h1 class="app-title">한국어 듣기 연습</h1>
+          <p class="app-subtitle">Korean Listening Practice</p>
+        </div>
+      </div>
+      <nav id="set-tabs" class="set-tabs" role="tablist" aria-label="Listening practice sets"></nav>
+    </div>
+  </header>
+
+  <div class="audio-bar" id="audio-bar">
+    <div class="container audio-bar-inner">
+      <div class="audio-player-row">
+        <audio id="audio-player" controls preload="metadata">
+          Your browser does not support the HTML5 audio element.
+        </audio>
+        <div class="audio-controls-group">
+          <div class="speed-controls" role="group" aria-label="Playback speed">
+            <button type="button" class="speed-btn" data-speed="0.8" aria-pressed="false">0.8x</button>
+            <button type="button" class="speed-btn active" data-speed="1" aria-pressed="true">1.0x</button>
+            <button type="button" class="speed-btn" data-speed="1.2" aria-pressed="false">1.2x</button>
+          </div>
+          <label class="file-upload-btn" for="local-audio-input">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Load Local MP3</span>
+            <input type="file" id="local-audio-input" accept="audio/*,.mp3" class="sr-only">
+          </label>
+        </div>
+      </div>
+      <div id="audio-status" class="audio-status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <div class="quiz-meta-bar">
+      <h2 id="set-title" class="set-title"></h2>
+      <span id="progress-indicator" class="progress-indicator">0 / 15 answered</span>
+    </div>
+
+    <div id="quiz-container" class="quiz-container"></div>
+
+    <section class="quiz-actions-card" aria-label="Quiz controls and score">
+      <div id="score-display" class="score-display" aria-live="polite" hidden></div>
+      <div class="action-buttons">
+        <button type="button" id="check-btn" class="btn btn-primary">Check Answers</button>
+        <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="sets/set1.js"></script>
+  <script src="sets/set2.js"></script>
+  <script src="sets/set3.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
